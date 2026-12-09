@@ -24,6 +24,30 @@
           "value": "这个等式完整刻画银斜率下的最小阿贝尔周期，并断言每个候选值都能由某个有限因子实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at q_0 = 1 and q_1 = 2, the third family begins at k ≥ 1, and empty heads or tails are permitted while blocks are required to be nonempty.",
+        "correspondence": {
+          "conclusion": "The target asserts the set equality in the same direction as Conjecture 5.8, with q_k represented by peltomakiSilverPell (k + 1) and the adjacent sum restricted to 1 ≤ k.",
+          "correspondence": "The source, bilingual request, README, Target.lean, and Solution.lean all use the same slope, domains, recurrence indexing, and equality. The fixed upstream declaration has the matching lower mechanical theorem.",
+          "definitions": "The frozen definitions encode floor-difference letters, Bool coding, finite factors, Parikh counts, abelian periods, least periods, and the period set before stating the candidate equality.",
+          "hypotheses": "The slope is Real.sqrt 2 - 1 with intercept zero, factor lengths are positive, positions range over naturals, and heads and tails are allowed to be empty as stated in the frozen assumptions.",
+          "reviewer": "site-review-vAJLi99c0wcFnwwuGnAEn-pkjgMzUQPB8RWg69WWqms",
+          "scope": "The review covers the frozen conjecture, its source definitions and quantifiers, both language fields, the local Lean target, and the pinned solution correspondence. The general-slope and k-abelian questions are separate source coordinates.",
+          "source_statement": "The source sentence states the silver-slope abelian period set equality, and the frozen target defines wishpool_target_prop as the equality of the lower mechanical factor set and the three Pell-indexed families."
+        },
+        "dependencies": "The proof imports the pinned TrureTuring theorem and proves the local Pell recurrence correspondence before applying the upstream set equality. No unpinned declaration or altered target is used.",
+        "domains": "The word alphabet is Bool, Parikh vectors are pairs of natural counts, periods and factor lengths are natural numbers with explicit positivity, and the set ranges over every starting position and every positive factor length.",
+        "evidence": {
+          "audit_sha256": "6eb0fc855bdb8a2904a3dc76ad0d0f978ae4e15689891a3402df2aedf48e3960",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2b35f84a30026e06b083783719b38fdeadd7f81a625a61074bc79c3668a415f"
+        },
+        "nonvacuity": "Every nonempty finite factor admits its length as a positive abelian period, with one complete block and empty boundaries. Nat.find therefore selects a genuine least period for each quantified factor.",
+        "preparer": "site-publication-c2d1a4d4edfb7fad21fe0825161b4cc37aa0ae9f",
+        "reviewer": "site-review-vAJLi99c0wcFnwwuGnAEn-pkjgMzUQPB8RWg69WWqms",
+        "source_sha256": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86",
+        "target_digest": "38889e5666cad0ec20dcdc06facb344ec6f04b6b007b7c47883b71d7648fc997"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "c2d1a4d4edfb7fad21fe0825161b4cc37aa0ae9f",
         "sha256": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38889e5666cad0ec20dcdc06facb344ec6f04b6b007b7c47883b71d7648fc997"
     }
   }

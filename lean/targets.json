@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180154-766B-PeltomakiSilverSlopeAbelianPeriods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\alpha=[0;\\overline{2}]=\\sqrt{2}-1$ and let $u$ be a Sturmian word of slope $\\alpha$. For a finite binary word $w$, its Parikh vector counts its zeros and ones. An abelian period $m$ of $w$ is a positive integer for which $w$ can be written as a head, one or more blocks of length $m$ with a common Parikh vector, and a tail. The Parikh vectors of the head and tail are each componentwise at most the common vector and differ from it. The abelian period set $\\mathcal{A}(u)$ consists of the least abelian period of each nonempty contiguous factor of $u$.\n\nLet $q_0=1$, $q_1=2$, and $q_{k+1}=2q_k+q_{k-1}$ for $k\\ge 1$. The conjecture asserts that\n$$\n\\mathcal{A}(u)\n= \\{q_k : k\\ge 0\\}\\cup\\{2q_k : k\\ge 0\\}\n  \\cup\\{q_k+q_{k-1} : k\\ge 1\\}.\n$$\nThese families form $\\mathcal{Q}^+_\\alpha\\cup\\mathcal{M}_\\alpha$ in the paper's notation.",
+          "title": "Peltomäki’s silver-slope abelian period set conjecture",
+          "value": "The equality gives a complete list of the minimum abelian periods at the silver slope and asserts that each candidate is realized by a finite factor."
+        },
+        "zh": {
+          "statement": "设 $\\alpha=[0;\\overline{2}]=\\sqrt{2}-1$，$u$ 为任意斜率为 $\\alpha$ 的 Sturmian 词。有限二元词 $w$ 的 Parikh 向量记录其中 $0$ 和 $1$ 的个数。若 $w$ 能分解成一个头部、一个或多个长度均为 $m$ 且 Parikh 向量相同的块、以及一个尾部，并且头部和尾部的 Parikh 向量各自逐坐标不超过块的共有向量且与之不同，则称正整数 $m$ 为 $w$ 的一个阿贝尔周期。$u$ 的阿贝尔周期集 $\\mathcal{A}(u)$ 由其所有非空连续因子的最小阿贝尔周期组成。\n\n令 $q_0=1$、$q_1=2$，且对 $k\\ge 1$ 有 $q_{k+1}=2q_k+q_{k-1}$。猜想断言\n$$\n\\mathcal{A}(u)\n= \\{q_k : k\\ge 0\\}\\cup\\{2q_k : k\\ge 0\\}\n  \\cup\\{q_k+q_{k-1} : k\\ge 1\\}.\n$$\n这三个数族的并集在原文中记为 $\\mathcal{Q}^+_\\alpha\\cup\\mathcal{M}_\\alpha$。",
+          "title": "Peltomäki 的银斜率阿贝尔周期集猜想",
+          "value": "这个等式完整刻画银斜率下的最小阿贝尔周期，并断言每个候选值都能由某个有限因子实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Conjecture 5.8, §5, arXiv:1905.06138v3, p. 24 (PDF page 24). The journal conjecture is on p. 283.",
+        "path": "README.md",
+        "prior_credit": "Peltomäki’s Theorem 4.1 gives the upper inclusion. Proposition 5.5 realizes every convergent denominator, and Proposition 5.7 realizes at least one of the double denominator and the adjacent-denominator sum for each positive index at this slope. The cited TrureTuring declaration proves the full set equality.",
+        "revision": "c2d1a4d4edfb7fad21fe0825161b4cc37aa0ae9f",
+        "sha256": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86"
+      },
+      "state": "preparing",
+      "target_digest": "38889e5666cad0ec20dcdc06facb344ec6f04b6b007b7c47883b71d7648fc997"
+    }
+  }
 }

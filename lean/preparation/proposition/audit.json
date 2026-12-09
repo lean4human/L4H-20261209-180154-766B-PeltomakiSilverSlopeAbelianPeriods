@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The slope is strictly between zero and one and irrational, as required by §2.2. The repeated quotient is 2, and the positive root of x = 1/(2+x) is √2−1.",
+      "clause": "statement-slope",
+      "conclusion": "Both source and target assert an equality between the abelian period set at the silver slope and the union of the denominator, double-denominator, and adjacent-denominator-sum families.",
+      "definitions": "The source slope [0; overline{2}] is represented by peltomakiSilverSlope = Real.sqrt 2 - 1, and the target proposition compares the resulting period set to the candidate set.",
+      "dependencies": "Section 2.1 specifies the continued fraction convention. The fixed point equation identifies the silver slope with the real-number expression in the frozen definition.",
+      "hypotheses": "The target fixes intercept ρ = 0 and the source audit records the §2.2 common finite-factor property for all words of the slope, so the representative choice preserves the source hypothesis.",
+      "nonvacuity": "The candidate set contains positive values beginning with q_0 = 1, while every quantified nonempty factor has an available positive period under the block definition.",
+      "quantifiers": "The source quantifies over a Sturmian word of the fixed slope, while the frozen target uses the representative lower mechanical word and ranges over all factors through n and i with 0 < n. The common-language assumption justifies this representative.",
+      "scope_and_credit": "The clause is the original Conjecture 5.8 statement. Its source locator is arXiv:1905.06138v3 §5 p. 24, with the journal location p. 283 and author credit preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit 0 < n excludes the empty factor, while i remains unrestricted in ℕ and heads and tails may be empty in the period witness.",
+      "clause": "factor-language",
+      "conclusion": "The target period-set definition has the same object and direction as the paper’s abelian period set, with no reversal of inclusion or replacement by a single factor.",
+      "definitions": "peltomakiLowerMechanicalFactor uses List.ofFn over Fin n, peltomakiMinAbelianPeriod selects Nat.find when a period exists, and peltomakiAbelianPeriodSet collects the resulting minima.",
+      "dependencies": "The correspondence relies on the frozen README and source audit locations in §2.2 and Definitions 2.4 and 2.6, plus the exact Target.lean definitions reviewed here.",
+      "hypotheses": "The lower mechanical coding uses the floor difference at intercept zero, and the source §2.2 statement that all same-slope Sturmian words share finite factors supplies the representative-language hypothesis.",
+      "nonvacuity": "For every positive n and i, the complete factor can serve as a single nonempty block, giving a positive period and making the minimum meaningful.",
+      "quantifiers": "The source set is formed from least periods of every nonempty contiguous factor, and the target expresses this by existentially ranging over every positive natural length and every starting position.",
+      "scope_and_credit": "Definition 2.6 collects the least periods of nonempty factors. Section 2.2 supplies the common language for all Sturmian words of the given slope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "blocks ≠ [] enforces at least one complete block, while head and tail are existential lists and may be empty. The strict product relation preserves the requirement that each differs from the common vector.",
+      "clause": "abelian-period-definition",
+      "conclusion": "A positive length is a period precisely when a decomposition meets every listed block and boundary condition in §2.3 Definition 2.4.",
+      "definitions": "peltomakiParikh counts false and true entries, blocks.flatten realizes consecutive full blocks, and the product inequalities express componentwise containment with strict inequality in at least one coordinate.",
+      "dependencies": "The definition is checked against the source audit’s citation to §2.3 and Definitions 2.4 and 2.6 and against the exact frozen Target.lean predicate.",
+      "hypotheses": "The decomposition is head followed by one or more equal-length blocks followed by tail, and both boundary Parikh vectors are below the common block vector as required by Definition 2.4.",
+      "nonvacuity": "A nonempty word itself supplies one full block with empty boundaries and a nonzero Parikh vector, so the predicate has a witness for the factors under review.",
+      "quantifiers": "The target requires a positive m, a nonempty list of blocks, equal block lengths, pairwise equal Parikh vectors, and witnesses for both head and tail constraints exactly once for the chosen decomposition.",
+      "scope_and_credit": "Definition 2.4 supplies the ordinary abelian period used in Conjecture 5.8. Section 6 treats the independent question about minimum k-abelian periods.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty heads and tails have zero counts, and the nonempty-block condition remains enforced by the surrounding abelian-period predicate rather than being hidden in the Parikh definition.",
+      "clause": "parikh-definition",
+      "conclusion": "The target’s common-vector and boundary comparisons use the same two-coordinate Parikh data described in the source statement.",
+      "definitions": "peltomakiParikh returns the pair of counts for false and true, matching the source description of zero and one counts for a binary word.",
+      "dependencies": "The clause is anchored to the exact peltomakiParikh declaration and to the source statement quoted in the publication request and frozen README.",
+      "hypotheses": "The input lists contain Bool letters, so false and true exhaust the alphabet and the two counts are the required coordinates.",
+      "nonvacuity": "The count function is total on every list, and a nonempty factor provides a concrete block whose Parikh vector can witness the period condition.",
+      "quantifiers": "The Parikh vector is defined for each finite binary word without additional restrictions, and the period predicate applies it to every head, tail, and block in the selected decomposition.",
+      "scope_and_credit": "The review attributes the mathematical definition to the paper’s terminology while treating the Lean counting function as the local formalization detail supplied by the target author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the first family gives 1 and the second gives 2, while the adjacent sum is intentionally absent until k = 1. The recurrence and candidate equalities preserve these endpoints.",
+      "clause": "candidate-recurrence",
+      "conclusion": "Iterating the Pell recurrence with the one-place index shift gives the complete denominator sequence of the continued fraction with partial quotients equal to two.",
+      "definitions": "peltomakiSilverPell has initial values 0 and 1 and recurrence P(k+2) = 2P(k+1) + P(k), so q_k = P(k+1). The candidate set then contains q_k, 2q_k, and q_k + q_{k-1}.",
+      "dependencies": "Solution.lean proves the Pell recurrence correspondence to D5.S1.Recurrence.PellCompanionGcd.P and then invokes D5.S1.Words.Mechanical.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "hypotheses": "The adjacent-denominator family is restricted by 1 ≤ k, exactly as in the source, while the first two families quantify over all natural k.",
+      "nonvacuity": "The initial Pell values make all first-family and double-family candidates positive, and every allowed adjacent sum is positive for k ≥ 1.",
+      "quantifiers": "The source recurrence starts with q_0 = 1 and q_1 = 2 and applies for every k ≥ 1. The target’s Pell index k + 1 reproduces these denominators for all k in each family.",
+      "scope_and_credit": "This clause checks the numerical indexing and candidate-family scope against §2.1, §4, Proposition 5.5, Proposition 5.7, and Conjecture 5.8. The source remains a conjecture even though the pinned later declaration proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The floor convention includes the left endpoint of I1 and gives letter zero at position zero. Fin n covers offsets zero through n−1.",
+      "clause": "mechanical-coding",
+      "conclusion": "All words of that slope have the same finite language by §2.2, so the representative at intercept zero yields the period set of each such word.",
+      "definitions": "With intercept zero the floor difference is one exactly when the fractional part of jα lies in [1−α,1). The Bool conversion gives precisely that binary letter.",
+      "dependencies": "The rotation coding is given in §2.2 on p. 7. The frozen letter, Bool word and factor definitions encode the selected half-open convention.",
+      "hypotheses": "Section 2.2 uses an irrational slope in (0,1). For √2−1 and the half-open intervals with zero in I0, intercept zero gives a word in the stated Sturmian subshift.",
+      "nonvacuity": "Positive lengths and arbitrary starts exist. For example, start zero and length one give the factor consisting of the letter zero.",
+      "quantifiers": "The letter formula covers each natural position j, and the factor constructor covers each of the n successive positions beginning at the chosen start i.",
+      "scope_and_credit": "The choice of representative leaves all finite-factor obligations of Peltomäki’s conjecture in scope. The common factor language is the result recorded in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first family starts with q_0=1 and the second with 2q_0=2=q_1. The third starts at q_1+q_0=3. Repeated values have ordinary set semantics.",
+      "clause": "candidate-equality",
+      "conclusion": "Each realized least period belongs to the candidate union, and each number in the union occurs as the least period of a nonempty factor. These are the two inclusions of the equality.",
+      "definitions": "At this slope Mα consists of q_k and 2q_k. The set Q⁺_α adds to q_k the denominators q_{k+1,1}=q_k+q_{k−1} for k≥1.",
+      "dependencies": "The paper gives the upper inclusion in Theorem 4.1 and partial realization in Propositions 5.5 and 5.7. The pinned TrureTuring theorem states and proves the full equality.",
+      "hypotheses": "The common factor language, strict boundary containment and fixed silver slope give the same period set and numerical parameters as in the source conjecture.",
+      "nonvacuity": "Every nonempty factor has its length as an abelian period. The candidate union contains 1, which is realized by a one-letter factor.",
+      "quantifiers": "The first two families permit every natural k. The adjacent-denominator family requires k≥1. On the period side every start and every positive length is available.",
+      "scope_and_credit": "The full equality is Peltomäki’s Conjecture 5.8 in the preprint. Credit for the later formal proof belongs to the separately cited TrureTuring resolution #13073.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2b35f84a30026e06b083783719b38fdeadd7f81a625a61074bc79c3668a415f",
+  "repository": "lean4human/L4H-20261209-180154-766B-PeltomakiSilverSlopeAbelianPeriods",
+  "reviewer_operation": "site-review-vAJLi99c0wcFnwwuGnAEn-pkjgMzUQPB8RWg69WWqms",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for the complete conjectured equality and its constituent definitions. Section 2.1 and §4 determine the three indexed families, §2.2 justifies the intercept-zero mechanical representative, and §2.3 supplies strict Parikh containment and the least periods of nonempty factors. The clauses cover all starting positions, positive lengths, boundary cases, and both inclusions of Conjecture 5.8.",
+  "source_digest": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86",
+  "target_id": "proposition"
+}

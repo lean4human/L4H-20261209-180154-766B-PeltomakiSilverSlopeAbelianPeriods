@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\alpha=[0;\\overline{2}]=\\sqrt{2}-1$ and let $u$ be a Sturmian word of slope $\\alpha$.",
+      "id": "statement-slope",
+      "lean_fragment": "noncomputable def peltomakiSilverSlope : ℝ := Real.sqrt 2 - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The abelian period set $\\mathcal{A}(u)$ consists of the least abelian period of each nonempty contiguous factor of $u$.",
+      "id": "factor-language",
+      "lean_fragment": "noncomputable def peltomakiMinAbelianPeriod (w : List Bool) : ℕ := by\n  classical\n  exact if h : ∃ m, peltomakiAbelianPeriod w m then Nat.find h else 0\n\n/-- The abelian period set of the lower mechanical word. -/\ndef peltomakiAbelianPeriodSet (α ρ : ℝ) : Set ℕ :=\n  {m | ∃ n i : ℕ, 0 < n ∧\n    peltomakiMinAbelianPeriod (peltomakiLowerMechanicalFactor α ρ n i) = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An abelian period $m$ of $w$ is a positive integer for which $w$ can be written as a head, one or more blocks of length $m$ with a common Parikh vector, and a tail. The Parikh vectors of the head and tail are each componentwise at most the common vector and differ from it.",
+      "id": "abelian-period-definition",
+      "lean_fragment": "def peltomakiAbelianPeriod (w : List Bool) (m : ℕ) : Prop :=\n  0 < m ∧\n    ∃ head tail : List Bool, ∃ blocks : List (List Bool),\n      blocks ≠ [] ∧\n      w = head ++ blocks.flatten ++ tail ∧\n      (∀ b ∈ blocks, b.length = m) ∧\n      (∀ a ∈ blocks, ∀ b ∈ blocks, peltomakiParikh a = peltomakiParikh b) ∧\n      (∃ p : ℕ × ℕ, (∀ b ∈ blocks, peltomakiParikh b = p) ∧\n        peltomakiParikh head < p ∧ peltomakiParikh tail < p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite binary word $w$, its Parikh vector counts its zeros and ones.",
+      "id": "parikh-definition",
+      "lean_fragment": "def peltomakiParikh (w : List Bool) : ℕ × ℕ :=\n  (w.count false, w.count true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q_0=1$, $q_1=2$, and $q_{k+1}=2q_k+q_{k-1}$ for $k\\ge 1$.",
+      "id": "candidate-recurrence",
+      "lean_fragment": "def peltomakiSilverPell : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | k + 2 => 2 * peltomakiSilverPell (k + 1) + peltomakiSilverPell k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All Sturmian words of slope $\\alpha$ have the same finite factors by §2.2. The Lean target uses the lower mechanical word with intercept zero, whose letter at position $j\\ge 0$ is $\\lfloor(j+1)\\alpha\\rfloor-\\lfloor j\\alpha\\rfloor$. Heads and tails may be empty. Factor lengths range over all positive integers.",
+      "id": "mechanical-coding",
+      "lean_fragment": "noncomputable def peltomakiLowerMechanicalLetter (α ρ : ℝ) (n : ℕ) : ℤ :=\n  ⌊ρ + ((n + 1 : ℕ) : ℝ) * α⌋ - ⌊ρ + (n : ℝ) * α⌋\n\n/-- The binary coding of the lower mechanical word. -/\nnoncomputable def peltomakiLowerMechanicalWord (α ρ : ℝ) (n : ℕ) : Bool :=\n  decide (peltomakiLowerMechanicalLetter α ρ n = 1)\n\n/-- The length-`n` factor beginning at position `i`. -/\nnoncomputable def peltomakiLowerMechanicalFactor (α ρ : ℝ) (n i : ℕ) : List Bool :=\n  List.ofFn fun k : Fin n => peltomakiLowerMechanicalWord α ρ (i + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that\n$$\n\\mathcal{A}(u)\n= \\{q_k : k\\ge 0\\}\\cup\\{2q_k : k\\ge 0\\}\n  \\cup\\{q_k+q_{k-1} : k\\ge 1\\}.\n$$\nThese families form $\\mathcal{Q}^+_\\alpha\\cup\\mathcal{M}_\\alpha$ in the paper's notation.",
+      "id": "candidate-equality",
+      "lean_fragment": "def peltomakiSilverCandidateSet : Set ℕ :=\n  {m | (∃ k, m = peltomakiSilverPell (k + 1)) ∨\n    (∃ k, m = 2 * peltomakiSilverPell (k + 1)) ∨\n    (∃ k, 1 ≤ k ∧ m = peltomakiSilverPell (k + 1) + peltomakiSilverPell k)}\n\n/-- Peltomäki's Conjecture 5.8 for the common factor language at the silver slope. -/\ndef wishpool_target_prop : Prop :=\n  peltomakiAbelianPeriodSet peltomakiSilverSlope 0 = peltomakiSilverCandidateSet",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2d1a4d4edfb7fad21fe0825161b4cc37aa0ae9f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes both inclusions: every least period belongs to the candidate families, and every candidate occurs as a least period. Its floor-difference coding covers the common finite factor language.",
+      "credit": "The source is Jarkko Peltomäki’s Conjecture 5.8 in arXiv:1905.06138v3, with the later Lean theorem credited separately to TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The paper asks for the abelian period set at the silver slope, and the target records the complete equality for all nonempty factors of the common Sturmian factor language.",
+      "statement": "Let $\\alpha=[0;\\overline{2}]=\\sqrt{2}-1$ and let $u$ be a Sturmian word of slope $\\alpha$. For a finite binary word $w$, its Parikh vector counts its zeros and ones. An abelian period $m$ of $w$ is a positive integer for which $w$ can be written as a head, one or more blocks of length $m$ with a common Parikh vector, and a tail. The Parikh vectors of the head and tail are each componentwise at most the common vector and differ from it. The abelian period set $\\mathcal{A}(u)$ consists of the least abelian period of each nonempty contiguous factor of $u$.\n\nLet $q_0=1$, $q_1=2$, and $q_{k+1}=2q_k+q_{k-1}$ for $k\\ge 1$. The conjecture asserts that\n$$\n\\mathcal{A}(u)\n= \\{q_k : k\\ge 0\\}\\cup\\{2q_k : k\\ge 0\\}\n  \\cup\\{q_k+q_{k-1} : k\\ge 1\\}.\n$$\nThese families form $\\mathcal{Q}^+_\\alpha\\cup\\mathcal{M}_\\alpha$ in the paper's notation.",
+      "title": "Peltomäki’s silver-slope abelian period set conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化等式的两向包含。每个最小周期都属于候选数族，每个候选值也都由一个非空因子作为最小周期实现。下取整差编码覆盖共同有限因子语言。",
+      "credit": "题源归于 Jarkko Peltomäki 的 arXiv:1905.06138v3 猜想 5.8，后续 Lean 定理由 TrureTuring 版本 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 单独署名。",
+      "motivation": "论文提出银斜率下的阿贝尔周期集问题，题面把所有非空因子的最小周期组成的完整等式固定下来。",
+      "statement": "设 $\\alpha=[0;\\overline{2}]=\\sqrt{2}-1$，$u$ 为任意斜率为 $\\alpha$ 的 Sturmian 词。有限二元词 $w$ 的 Parikh 向量记录其中 $0$ 和 $1$ 的个数。若 $w$ 能分解成一个头部、一个或多个长度均为 $m$ 且 Parikh 向量相同的块、以及一个尾部，并且头部和尾部的 Parikh 向量各自逐坐标不超过块的共有向量且与之不同，则称正整数 $m$ 为 $w$ 的一个阿贝尔周期。$u$ 的阿贝尔周期集 $\\mathcal{A}(u)$ 由其所有非空连续因子的最小阿贝尔周期组成。\n\n令 $q_0=1$、$q_1=2$，且对 $k\\ge 1$ 有 $q_{k+1}=2q_k+q_{k-1}$。猜想断言\n$$\n\\mathcal{A}(u)\n= \\{q_k : k\\ge 0\\}\\cup\\{2q_k : k\\ge 0\\}\n  \\cup\\{q_k+q_{k-1} : k\\ge 1\\}.\n$$\n这三个数族的并集在原文中记为 $\\mathcal{Q}^+_\\alpha\\cup\\mathcal{M}_\\alpha$。",
+      "title": "Peltomäki 的银斜率阿贝尔周期集猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180154-766B-PeltomakiSilverSlopeAbelianPeriods",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at q_0 = 1 and q_1 = 2, the third family begins at k ≥ 1, and empty heads or tails are permitted while blocks are required to be nonempty.",
+    "correspondence": {
+      "conclusion": "The target asserts the set equality in the same direction as Conjecture 5.8, with q_k represented by peltomakiSilverPell (k + 1) and the adjacent sum restricted to 1 ≤ k.",
+      "correspondence": "The source, bilingual request, README, Target.lean, and Solution.lean all use the same slope, domains, recurrence indexing, and equality. The fixed upstream declaration has the matching lower mechanical theorem.",
+      "definitions": "The frozen definitions encode floor-difference letters, Bool coding, finite factors, Parikh counts, abelian periods, least periods, and the period set before stating the candidate equality.",
+      "hypotheses": "The slope is Real.sqrt 2 - 1 with intercept zero, factor lengths are positive, positions range over naturals, and heads and tails are allowed to be empty as stated in the frozen assumptions.",
+      "reviewer": "site-review-vAJLi99c0wcFnwwuGnAEn-pkjgMzUQPB8RWg69WWqms",
+      "scope": "The review covers the frozen conjecture, its source definitions and quantifiers, both language fields, the local Lean target, and the pinned solution correspondence. The general-slope and k-abelian questions are separate source coordinates.",
+      "source_statement": "The source sentence states the silver-slope abelian period set equality, and the frozen target defines wishpool_target_prop as the equality of the lower mechanical factor set and the three Pell-indexed families."
+    },
+    "dependencies": "The proof imports the pinned TrureTuring theorem and proves the local Pell recurrence correspondence before applying the upstream set equality. No unpinned declaration or altered target is used.",
+    "domains": "The word alphabet is Bool, Parikh vectors are pairs of natural counts, periods and factor lengths are natural numbers with explicit positivity, and the set ranges over every starting position and every positive factor length.",
+    "nonvacuity": "Every nonempty finite factor admits its length as a positive abelian period, with one complete block and empty boundaries. Nat.find therefore selects a genuine least period for each quantified factor.",
+    "preparer": "site-publication-c2d1a4d4edfb7fad21fe0825161b4cc37aa0ae9f",
+    "reviewer": "site-review-vAJLi99c0wcFnwwuGnAEn-pkjgMzUQPB8RWg69WWqms",
+    "source_sha256": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86",
+    "target_digest": "38889e5666cad0ec20dcdc06facb344ec6f04b6b007b7c47883b71d7648fc997"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Conjecture 5.8, §5, arXiv:1905.06138v3, p. 24 (PDF page 24). The journal conjecture is on p. 283.",
+    "path": "README.md",
+    "prior_credit": "Peltomäki’s Theorem 4.1 gives the upper inclusion. Proposition 5.5 realizes every convergent denominator, and Proposition 5.7 realizes at least one of the double denominator and the adjacent-denominator sum for each positive index at this slope. The cited TrureTuring declaration proves the full set equality.",
+    "revision": "c2d1a4d4edfb7fad21fe0825161b4cc37aa0ae9f",
+    "sha256": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86"
+  },
+  "source_digest": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86",
+  "sources": {
+    "README.md": {
+      "sha256": "3b2163eaecb26c43d7c9eeaefe1707b0516994722bd9c9b075f9b23104773d86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A lower mechanical letter, written as a difference of floors. -/\nnoncomputable def peltomakiLowerMechanicalLetter (α ρ : ℝ) (n : ℕ) : ℤ :=\n  ⌊ρ + ((n + 1 : ℕ) : ℝ) * α⌋ - ⌊ρ + (n : ℝ) * α⌋\n\n/-- The binary coding of the lower mechanical word. -/\nnoncomputable def peltomakiLowerMechanicalWord (α ρ : ℝ) (n : ℕ) : Bool :=\n  decide (peltomakiLowerMechanicalLetter α ρ n = 1)\n\n/-- The length-`n` factor beginning at position `i`. -/\nnoncomputable def peltomakiLowerMechanicalFactor (α ρ : ℝ) (n i : ℕ) : List Bool :=\n  List.ofFn fun k : Fin n => peltomakiLowerMechanicalWord α ρ (i + k)\n\n/-- The numbers of zeros and ones in a binary word. -/\ndef peltomakiParikh (w : List Bool) : ℕ × ℕ :=\n  (w.count false, w.count true)\n\n/-- A positive abelian period in the sense of Definition 2.4. -/\ndef peltomakiAbelianPeriod (w : List Bool) (m : ℕ) : Prop :=\n  0 < m ∧\n    ∃ head tail : List Bool, ∃ blocks : List (List Bool),\n      blocks ≠ [] ∧\n      w = head ++ blocks.flatten ++ tail ∧\n      (∀ b ∈ blocks, b.length = m) ∧\n      (∀ a ∈ blocks, ∀ b ∈ blocks, peltomakiParikh a = peltomakiParikh b) ∧\n      (∃ p : ℕ × ℕ, (∀ b ∈ blocks, peltomakiParikh b = p) ∧\n        peltomakiParikh head < p ∧ peltomakiParikh tail < p)\n\n/-- The minimum abelian period, with a fallback of zero when no period exists. -/\nnoncomputable def peltomakiMinAbelianPeriod (w : List Bool) : ℕ := by\n  classical\n  exact if h : ∃ m, peltomakiAbelianPeriod w m then Nat.find h else 0\n\n/-- The abelian period set of the lower mechanical word. -/\ndef peltomakiAbelianPeriodSet (α ρ : ℝ) : Set ℕ :=\n  {m | ∃ n i : ℕ, 0 < n ∧\n    peltomakiMinAbelianPeriod (peltomakiLowerMechanicalFactor α ρ n i) = m}\n\n/-- The Pell numbers, starting with zero and one. -/\ndef peltomakiSilverPell : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | k + 2 => 2 * peltomakiSilverPell (k + 1) + peltomakiSilverPell k\n\nnoncomputable def peltomakiSilverSlope : ℝ := Real.sqrt 2 - 1\n\n/-- The three candidate families, with the paper's denominator `qₖ = P(k + 1)`. -/\ndef peltomakiSilverCandidateSet : Set ℕ :=\n  {m | (∃ k, m = peltomakiSilverPell (k + 1)) ∨\n    (∃ k, m = 2 * peltomakiSilverPell (k + 1)) ∨\n    (∃ k, 1 ≤ k ∧ m = peltomakiSilverPell (k + 1) + peltomakiSilverPell k)}\n\n/-- Peltomäki's Conjecture 5.8 for the common factor language at the silver slope. -/\ndef wishpool_target_prop : Prop :=\n  peltomakiAbelianPeriodSet peltomakiSilverSlope 0 = peltomakiSilverCandidateSet\n",
+    "state": "preparing",
+    "target_digest": "38889e5666cad0ec20dcdc06facb344ec6f04b6b007b7c47883b71d7648fc997"
+  },
+  "target_id": "proposition"
+}
